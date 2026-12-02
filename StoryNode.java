@@ -18,4 +18,25 @@ public abstract class StoryNode {
 
     // 선택지 결과 처리 및 다음 노드 결정
     public abstract StoryNode handleChoice(GameCharacter player, int choice);
+
+    // 모든 장면에서 공통으로 사용하는 게임 오버 처리.
+    protected StoryNode gameOver(GameCharacter player, String reason)
+    {
+        System.out.println();
+        System.out.println(reason);
+        System.out.println("  [GAME OVER] 당신은 던전에서 쓰러졌다.");
+        return null;
+    }
+
+    protected void pause(long milliseconds)
+    {
+        try
+        {
+            Thread.sleep(milliseconds);
+        }
+        catch (InterruptedException e)
+        {
+            Thread.currentThread().interrupt();
+        }
+    }
 }

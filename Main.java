@@ -2,32 +2,37 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. 프로그램 전체에서 공유할 Scanner 및 입력 검증 도구 생성
-        Scanner scanner = new Scanner(System.in);
-        InputHelper input = new InputHelper(scanner);
+        try (Scanner scanner = new Scanner(System.in)) {
+            InputHelper input = new InputHelper(scanner);
+            run(input);
+        }
+    }
 
-        // 2. Scene 객체 생성
+    // 게임 전체의 시작 순서와 StoryNode 이동을 관리한다.
+    private static void run(InputHelper input) {
         TitleScene titleScene = new TitleScene(input);
-        CharacterCreateScene createScene = new CharacterCreateScene(input);
 
-        // 3. 타이틀 화면 실행 (1번 선택 시 게임 진행, 2번 선택 시 종료)
-        if (titleScene.start()) {
-            // 4. 캐릭터 생성 Scene 실행 -> 완성된 GameCharacter 객체 반환
-            GameCharacter player = createScene.start();
-
-            StoryNode current = new GateIntroNode(input);
-            while (current != null && player.isAlive()) {
-                current = current.play(player);
-            }
-            if (!player.isAlive()) {
-                System.out.println("\n  당신은 더 이상 움직일 수 없다...");
-            }
-        }
-        else {
+        if (!titleScene.start()) {
             System.out.println("  >> 게임을 종료합니다.");
+            return;
         }
 
-        // 5. 자원 해제
-        scanner.close();
+        CharacterCreateScene createScene = new CharacterCreateScene(input);
+        GameCharacter player = createScene.start();
+        GameState gameState = new GameState();
+
+        System.out.printf("%n  >> [%s] %s의 미궁 탐험을 시작합니다.%n",
+                player.getJob(), player.getName());
+
+        StoryNode current = new GateIntroNode(input, gameState);
+        while (current != null && player.isAlive()) {
+            current = current.play(player);
+        }
+
+        if (!player.isAlive()) {
+            System.out.println("\n  >> 탐험이 종료되었습니다.");
+        } else {
+            System.out.println("\n  >> 이야기가 끝났습니다. 플레이해주셔서 감사합니다.");
+        }
     }
 }

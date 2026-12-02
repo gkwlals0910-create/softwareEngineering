@@ -39,7 +39,7 @@ public class CharacterCreateScene {
 
         // 7. 생성 완료 안내 (직업 보너스가 반영된 최종 스탯은 character의 getter로 확인)
         System.out.println();
-        System.out.println(GREEN + BOLD + "  ★ 캐릭터 생성이 완료되었습니다!" + RESET);
+        System.out.println(GREEN + BOLD + "  * 캐릭터 생성이 완료되었습니다!" + RESET);
         System.out.printf("  [%s] %s (%s) | HP %d/%d | MP %d/%d%n",
                 character.getJob(), character.getName(), character.getGender(),
                 character.getHp(), character.getMaxHp(),
@@ -52,21 +52,20 @@ public class CharacterCreateScene {
 
     // [1단계] 프롤로그 3줄 출력
     private void printPrologue() {
-        System.out.println(GRAY + "────────────────────── [ PROLOGUE ] ──────────────────────" + RESET);
+        System.out.println(GRAY + "---------------------- [ PROLOGUE ] ----------------------" + RESET);
         System.out.println("  지도에도 없는 이름 없는 던전, 들어간 자 중 돌아온 이는 없다.");
         System.out.println("  몇 달 전 정찰을 떠났던 선배 역시 이곳에서 소식이 끊겼다.");
         System.out.println(YELLOW + "  남겨진 단서를 쫓아, 당신은 어둠 속으로 발을 들인다." + RESET);
-        System.out.println(GRAY + "──────────────────────────────────────────────────────────" + RESET);
+        System.out.println(GRAY + "----------------------------------------------------------" + RESET);
         System.out.println();
     }
 
     // [2단계] 직업 선택
     private int selectJob() {
         System.out.println(CYAN + BOLD + "  [1/3] 직업을 선택하세요." + RESET);
-        // TODO : 추후 직업별 스킬 및 보너스 기능이 확정되면 설명 추가 예정
-        System.out.println("  1. 전사   (추후 설명 추가 예정)");
-        System.out.println("  2. 마법사 (추후 설명 추가 예정)");
-        System.out.println("  3. 사냥꾼 (추후 설명 추가 예정)");
+        System.out.println("  1. 전사   (STR: 근접 전투, 방어력 보너스, 스킬: 강타)");
+        System.out.println("  2. 마법사 (INT: 마법 공격/분석, 스킬: 화염구)");
+        System.out.println("  3. 사냥꾼 (DEX: 명중/회피/도주, 스킬: 관통 사격)");
 
         int choice = input.readInt("  > 선택 (1~3): ", 1, 3);
         System.out.println();
@@ -93,7 +92,7 @@ public class CharacterCreateScene {
         while (true) {
             // 1. 굴러가는 연출
             System.out.println();
-            System.out.print("  🎲 주사위가 굴러가는 중");
+            System.out.print("  [DICE] 주사위가 굴러가는 중");
             for (int i = 0; i < 3; i++) {
                 sleep(250);
                 System.out.print(".");
@@ -105,10 +104,10 @@ public class CharacterCreateScene {
             String[] labels = { "STR (힘)  ", "DEX (민첩)", "INT (지능)", "LUK (행운)" };
 
             // 3. 스탯 순차 공개 (15 이상 높은 수치는 ★ 강조)
-            System.out.println("  🎲 주사위 결과 (직업 보너스 적용 전):");
+            System.out.println("  [DICE] 주사위 결과 (직업 보너스 적용 전):");
             for (int i = 0; i < stats.length; i++) {
                 sleep(300);
-                String highlight = (stats[i] >= 15) ? (GREEN + BOLD + " ★" + RESET) : "";
+                String highlight = (stats[i] >= 15) ? (GREEN + BOLD + " *" + RESET) : "";
                 System.out.printf("     %s : %s%2d%s%s%n", labels[i], YELLOW + BOLD, stats[i], RESET, highlight);
             }
             System.out.println();

@@ -50,12 +50,19 @@ public class GameCharacter
         setMp(getMaxMp());
     }
 
-    /* Methods: 수업 코드의 상태 출력 메서드도 유지한다. */
+    /* 캐릭터의 현재 상태를 한 번에 출력한다. */
     public void printStatus()
     {
-        System.out.println("Name: " + name);
-        System.out.println("Health point: " + healthPoint);
         System.out.println();
+        System.out.println("==================== STATUS ====================");
+        System.out.printf(" Name : %-12s Job : %-8s Gender : %s%n",
+                name, getJob(), gender);
+        System.out.println("--------------------------------------------------");
+        System.out.printf(" HP   : %3d / %-3d    MP : %3d / %-3d%n",
+                getHp(), getMaxHp(), getMp(), getMaxMp());
+        System.out.printf(" STR  : %-3d            DEX: %-3d%n", str, dex);
+        System.out.printf(" INT  : %-3d            LUK: %-3d%n", intelligence, luk);
+        System.out.println("==================================================");
     }
 
     // 하위 직업 클래스에서 오버라이딩할 메서드

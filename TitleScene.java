@@ -28,7 +28,7 @@ public class TitleScene {
         System.out.println("  " + BOLD + "1." + RESET + " 던전 입장하기 (게임 시작)");
         System.out.println("  " + BOLD + "2." + RESET + " 나가기"); 
         System.out.println();
-        System.out.println(GRAY + "────────────────────────────────────────────────────────" + RESET);
+        System.out.println(GRAY + "--------------------------------------------------------" + RESET);
 
         // 3. 1 ~ 2 사이의 정수만 안전하게 입력받음 (문자나 범위 밖 숫자는 내부에서 재입력 유도)
         int choice = input.readInt("  > 선택: ", 1, 2);
@@ -45,13 +45,13 @@ public class TitleScene {
 
     // 상단 타이틀 배너 출력만 전담하는 내부 메서드 (start 메서드의 가독성을 위해 분리)
     private void printBanner() {
-        System.out.println(CYAN + "════════════════════════════════════════════════════════" + RESET);
+        System.out.println(CYAN + "========================================================" + RESET);
         System.out.println();
         System.out.println(YELLOW + BOLD + "              [  T h e  G l u t t o n ' s  G a t e  ]" + RESET);
         System.out.println(BOLD + "                    - 탐식의 문지기 -" + RESET);
         System.out.println();
         System.out.println(GRAY + "          \"문지기를 만족시키는 음식을 만들어라.\"" + RESET);
         System.out.println();
-        System.out.println(CYAN + "════════════════════════════════════════════════════════" + RESET);
+        System.out.println(CYAN + "========================================================" + RESET);
     }
 }

@@ -123,7 +123,9 @@ public class CombatSystem
                                        Action action, EffectState targetEffect)
     {
         int dice = roll(20);
-        int modifier = DiceSystem.getModifier(attacker.getDex());
+        // 전투 명중은 직업의 주 능력치를 사용한다.
+        // 전사: STR, 마법사: INT, 사냥꾼: DEX
+        int modifier = DiceSystem.getModifier(attacker.getPrimaryStat());
         int difficulty = 6 + DiceSystem.getModifier(target.getDex());
         int total = DiceSystem.getCheckTotal(dice, modifier);
         boolean hit = DiceSystem.isSuccess(total, difficulty);

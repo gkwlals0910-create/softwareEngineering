@@ -8,12 +8,12 @@ public class StoryScene extends StoryNode {
     @Override
     public StoryNode play(GameCharacter player) {
         System.out.println();
-        System.out.println("────────────────── [ 던전 탐험 ] ──────────────────");
+        System.out.println("------------------ [ 던전 탐험 ] ------------------");
         System.out.printf("  %s(%s)의 현재 HP: %d/%d%n",
                 player.getName(), player.getJob(), player.getHp(), player.getMaxHp());
         System.out.println("  문지기의 시선을 뒤로한 채, 던전 깊은 곳으로 향한다.");
         System.out.println("  다음 탐험 구역은 백엔드 이벤트 노드가 연결되면 이 장면에서 이어집니다.");
-        System.out.println("────────────────────────────────────────────────────");
+        System.out.println("----------------------------------------------------");
         System.out.println("  1. 현재 게임 종료");
         input.readInt("  > 선택: ", 1, 1);
         return null;
