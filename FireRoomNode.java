@@ -15,13 +15,11 @@ public class FireRoomNode extends ExplorationNode
     {
         printStory(player);
         int choice = input.readInt("  > 선택: ", 1, 2);
-
         if (choice == 1)
         {
             pause(500);
             return startCombat(player);
         }
-
         return attemptEscape(player);
     }
 
@@ -54,7 +52,6 @@ public class FireRoomNode extends ExplorationNode
         int dice = DiceSystem.rollD20();
         int modifier = DiceSystem.getModifier(player.getDex());
         int total = dice + modifier;
-
         pause(500);
         System.out.printf("%n  [도망 판정] d20(%d) + DEX 보정(%+d) = %d / 목표 %d%n",
                 dice, modifier, total, ESCAPE_TARGET);
@@ -67,7 +64,6 @@ public class FireRoomNode extends ExplorationNode
             pause(800);
             return nextScene(player);
         }
-
         System.out.println("  도망치려는 순간, 화염 멧돼지가 몸을 부딪쳐 왔다!");
         int damage = player.takeDamage(ESCAPE_FAILURE_DAMAGE);
         System.out.printf("  [피해] %d의 피해를 입었다. 현재 HP: %d/%d%n",
@@ -86,23 +82,23 @@ public class FireRoomNode extends ExplorationNode
 
     private StoryNode startCombat(GameCharacter player)
     {
+        // 몬스터의 HP, ATK, DEF, DEX, LUK, 식재료 이름을 지정한다.
         Monster monster = new Monster(
-                "화염 멧돼지", 55, 13, 4, 10, 8,
-                StatusEffect.NONE, "최상급 화염 등심");
+                "화염 멧돼지", 55, 13, 4, 10, 8, "최상급 화염 등심");
         CombatSystem combat = new CombatSystem(player, monster);
-
         while (!combat.isFinished())
         {
             System.out.println();
             System.out.printf("  [전투] %s HP %d/%d | %s HP %d/%d%n",
                     player.getName(), player.getHp(), player.getMaxHp(),
                     monster.getName(), monster.getHp(), monster.getMaxHp());
+            System.out.printf("  MP %d/%d%n", player.getMp(), player.getMaxMp());
             pause(250);
             System.out.println("  1. 일반 공격");
-            System.out.println("  2. " + player.getSkillName());
-
+            System.out.println("  2. " + player.getSkillName() + " (MP " + player.getSkillMpCost() + ")");
             int choice = input.readInt("  > 행동: ", 1, 2);
             pause(350);
+            // 한 턴의 계산은 백엔드에 맡기고, 결과만 출력한다.
             CombatSystem.TurnResult result = combat.playTurn(choice);
 
             if (!result.isAccepted())
@@ -110,26 +106,23 @@ public class FireRoomNode extends ExplorationNode
                 System.out.println("  [!] " + result.getMessage());
                 continue;
             }
-
             CombatSystem.ActionResult action = result.getPlayerAction();
             if (action != null)
             {
-                System.out.printf("  %s: %s, 피해 %d%n",
+                System.out.printf("  %s: %s, 피해 %d%s%n",
                         action.getActionName(),
                         action.isHit() ? "명중" : "빗나감",
-                        action.getDamage());
+                        action.getDamage(), action.isCritical() ? " [치명타]" : "");
             }
-
             CombatSystem.ActionResult counter = result.getMonsterAction();
             if (counter != null)
             {
-                System.out.printf("  화염 멧돼지의 반격: %s, 피해 %d%n",
+                System.out.printf("  화염 멧돼지의 반격: %s, 피해 %d%s%n",
                         counter.isHit() ? "명중" : "빗나감",
-                        counter.getDamage());
+                        counter.getDamage(), counter.isCritical() ? " [치명타]" : "");
             }
             pause(700);
         }
-
         if (combat.isVictory())
         {
             System.out.println("  화염 멧돼지를 쓰러뜨렸다!");
@@ -146,5 +139,4 @@ public class FireRoomNode extends ExplorationNode
         System.out.println("  다음 탐험 구역으로 이동한다.");
         return new SporeForestNode(input, gameState);
     }
-
 }

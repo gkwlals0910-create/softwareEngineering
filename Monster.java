@@ -10,27 +10,26 @@ public class Monster extends GameCharacter
     private final int monsterMaxHp;
     private final int attackPower;
     private final int defensePower;
-    private final StatusEffect attackEffect;
     private final String ingredient;
 
-    // 테스트 및 커스텀 몬스터 생성용.
+    // 기본 몬스터: 민첩 10, 행운 5, 보상 없음.
     public Monster(String name, int hp, int attack, int defense)
     {
-        this(name, hp, attack, defense, 10, 5, StatusEffect.NONE, "");
+        this(name, hp, attack, defense, 10, 5, "");
     }
 
+    // 스토리 노드에서 몬스터의 능력치와 보상을 지정한다.
     public Monster(String name, int hp, int attack, int defense, int dex,
-                   int luk, StatusEffect effect, String ingredient)
+                   int luk, String ingredient)
     {
         super(name, hp);
-        if (hp <= 0 || attack < 0 || defense < 0 || effect == null || ingredient == null)
+        if (hp <= 0 || attack < 0 || defense < 0 || ingredient == null)
         {
             throw new IllegalArgumentException("Invalid monster attributes");
         }
         monsterMaxHp = hp;
         attackPower = attack;
         defensePower = defense;
-        attackEffect = effect;
         this.ingredient = ingredient;
         setStr(attack);
         setDex(dex);
@@ -48,16 +47,16 @@ public class Monster extends GameCharacter
         {
             case CAVE_SLIME:
                 return new Monster("동굴 슬라임", 35, 8, 2, 7, 5,
-                    StatusEffect.NONE, "슬라임 젤리");
+                    "슬라임 젤리");
             case GOBLIN_BUTCHER:
                 return new Monster("고블린 도축업자", 50, 12, 4, 10, 8,
-                    StatusEffect.BLEED, "고블린 훈제육");
+                    "고블린 훈제육");
             case VENOM_CENTIPEDE:
                 return new Monster("맹독 동굴 지네", 45, 10, 3, 13, 8,
-                    StatusEffect.POISON, "지네 꼬리살");
+                    "지네 꼬리살");
             case FIRE_LIZARD:
                 return new Monster("화염 도마뱀", 60, 14, 5, 11, 10,
-                    StatusEffect.BURN, "화염 도마뱀 고기");
+                    "화염 도마뱀 고기");
             default:
                 throw new IllegalArgumentException("Unknown monster type");
         }
@@ -82,6 +81,5 @@ public class Monster extends GameCharacter
     @Override
     public int getDefense() { return defensePower; }
 
-    public StatusEffect getAttackEffect() { return attackEffect; }
     public String getIngredient() { return ingredient; }
 }

@@ -15,13 +15,11 @@ public class SporeForestNode extends ExplorationNode
     {
         printStory(player);
         int choice = input.readInt("  > 선택: ", 1, 2);
-
         if (choice == 1)
         {
             pause(500);
             return startCombat(player);
         }
-
         return attemptSneak(player);
     }
 
@@ -53,7 +51,6 @@ public class SporeForestNode extends ExplorationNode
         int dice = DiceSystem.rollD20();
         int modifier = DiceSystem.getModifier(player.getInt());
         int total = dice + modifier;
-
         pause(500);
         System.out.printf("%n  [포자 분석 판정] d20(%d) + INT 보정(%+d) = %d / 목표 %d%n",
                 dice, modifier, total, SNEAK_TARGET);
@@ -66,7 +63,6 @@ public class SporeForestNode extends ExplorationNode
             pause(800);
             return nextScene();
         }
-
         System.out.println("  트러플을 건드리는 순간, 주변의 포자가 터져 나왔다!");
         int damage = player.takeDamage(SPORE_DAMAGE);
         System.out.printf("  [포자 피해] %d의 피해를 입었다. 현재 HP: %d/%d%n",
@@ -85,23 +81,23 @@ public class SporeForestNode extends ExplorationNode
 
     private StoryNode startCombat(GameCharacter player)
     {
+        // 몬스터의 HP, ATK, DEF, DEX, LUK, 식재료 이름을 지정한다.
         Monster monster = new Monster(
-                "독버섯 괴물", 50, 11, 3, 9, 10,
-                StatusEffect.NONE, "황금 트러플");
+                "독버섯 괴물", 50, 11, 3, 9, 10, "황금 트러플");
         CombatSystem combat = new CombatSystem(player, monster);
-
         while (!combat.isFinished())
         {
             System.out.println();
             System.out.printf("  [전투] %s HP %d/%d | %s HP %d/%d%n",
                     player.getName(), player.getHp(), player.getMaxHp(),
                     monster.getName(), monster.getHp(), monster.getMaxHp());
+            System.out.printf("  MP %d/%d%n", player.getMp(), player.getMaxMp());
             pause(250);
             System.out.println("  1. 일반 공격");
-            System.out.println("  2. " + player.getSkillName());
-
+            System.out.println("  2. " + player.getSkillName() + " (MP " + player.getSkillMpCost() + ")");
             int choice = input.readInt("  > 행동: ", 1, 2);
             pause(350);
+            // 한 턴의 계산은 백엔드에 맡기고, 결과만 출력한다.
             CombatSystem.TurnResult result = combat.playTurn(choice);
 
             if (!result.isAccepted())
@@ -109,26 +105,23 @@ public class SporeForestNode extends ExplorationNode
                 System.out.println("  [!] " + result.getMessage());
                 continue;
             }
-
             CombatSystem.ActionResult action = result.getPlayerAction();
             if (action != null)
             {
-                System.out.printf("  %s: %s, 피해 %d%n",
+                System.out.printf("  %s: %s, 피해 %d%s%n",
                         action.getActionName(),
                         action.isHit() ? "명중" : "빗나감",
-                        action.getDamage());
+                        action.getDamage(), action.isCritical() ? " [치명타]" : "");
             }
-
             CombatSystem.ActionResult counter = result.getMonsterAction();
             if (counter != null)
             {
-                System.out.printf("  독버섯 괴물의 반격: %s, 피해 %d%n",
+                System.out.printf("  독버섯 괴물의 반격: %s, 피해 %d%s%n",
                         counter.isHit() ? "명중" : "빗나감",
-                        counter.getDamage());
+                        counter.getDamage(), counter.isCritical() ? " [치명타]" : "");
             }
             pause(700);
         }
-
         if (combat.isVictory())
         {
             System.out.println("  독버섯 괴물을 쓰러뜨렸다!");
@@ -145,5 +138,4 @@ public class SporeForestNode extends ExplorationNode
         System.out.println("  두 번째 식재료를 챙겨 최후의 조리 장소로 향한다.");
         return new CookingNode(input, gameState);
     }
-
 }
