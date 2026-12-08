@@ -84,7 +84,7 @@ public class FireRoomNode extends ExplorationNode
     {
         // 몬스터의 HP, ATK, DEF, DEX, LUK, 식재료 이름을 지정한다.
         Monster monster = new Monster(
-                "화염 멧돼지", 55, 13, 4, 10, 8, "최상급 화염 등심");
+                "화염 멧돼지", 70, 15, 4, 10, 8, "최상급 화염 등심");
         CombatSystem combat = new CombatSystem(player, monster);
         while (!combat.isFinished())
         {

@@ -83,7 +83,7 @@ public class SporeForestNode extends ExplorationNode
     {
         // 몬스터의 HP, ATK, DEF, DEX, LUK, 식재료 이름을 지정한다.
         Monster monster = new Monster(
-                "독버섯 괴물", 50, 11, 3, 9, 10, "황금 트러플");
+                "독버섯 괴물", 65, 14, 4, 9, 10, "황금 트러플");
         CombatSystem combat = new CombatSystem(player, monster);
         while (!combat.isFinished())
         {

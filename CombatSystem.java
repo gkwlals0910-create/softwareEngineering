@@ -104,7 +104,7 @@ public class CombatSystem
                                        Action action)
     {
         int dice = roll(20);
-        int modifier = DiceSystem.getModifier(attacker.getDex());
+        int modifier = DiceSystem.getModifier(attacker.getPrimaryStat());
         int difficulty = 6 + DiceSystem.getModifier(target.getDex());
         int total = DiceSystem.getCheckTotal(dice, modifier);
         boolean hit = DiceSystem.isSuccess(total, difficulty);
