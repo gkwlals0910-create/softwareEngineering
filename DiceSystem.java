@@ -19,7 +19,7 @@ public final class DiceSystem {
         return roll(20);
     }
 
-    // 초기 스탯 결정용 임시 규칙: 6면 주사위 3개의 합(3~18).
+    // 초기 스탯 결정 규칙: 6면 주사위 3개의 합(3~18).
     public static int rollStat() {
         return roll(6) + roll(6) + roll(6);
     }
@@ -29,7 +29,7 @@ public final class DiceSystem {
         return new int[] {rollStat(), rollStat(), rollStat(), rollStat()};
     }
 
-    // 임시 판정 보정치: (스탯 - 10) / 2를 내림한다.
+    // 행동 및 명중 판정에 사용하는 보정치: (스탯 - 10) / 2를 내림한다.
     public static int getModifier(int stat) {
         return Math.floorDiv(stat - 10, 2);
     }
@@ -42,6 +42,7 @@ public final class DiceSystem {
         return diceValue + modifier;
     }
 
+    // 합계가 목표치와 같아도 성공이다.
     public static boolean isSuccess(int total, int target) {
         return total >= target;
     }

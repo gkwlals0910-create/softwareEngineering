@@ -4,7 +4,7 @@ public class GameCharacter
     private String name;
     private int healthPoint;
 
-    // 기존 TRPG 초안의 능력치 및 MP 정보
+    // 캐릭터별 능력치 및 MP 정보. 공통 필드를 부모 클래스에서 관리한다.
     private String gender;
     private int str;
     private int dex;
@@ -96,6 +96,7 @@ public class GameCharacter
         setMp(mp);
     }
 
+    // HP는 0과 최대 HP 사이로 제한한다.
     public void setHp(int hp)
     {
         healthPoint = Math.max(0, Math.min(hp, getMaxHp()));
@@ -106,6 +107,7 @@ public class GameCharacter
         if (amount > 0) setHp(getHp() + amount);
     }
 
+    // MP 역시 음수나 최대치를 초과하지 않도록 제한한다.
     public void setMp(int mp)
     {
         this.mp = Math.max(0, Math.min(mp, getMaxMp()));
@@ -113,9 +115,10 @@ public class GameCharacter
 
     public boolean isAlive() { return healthPoint > 0; }
 
-    /* Combat: 공격력/방어력/스킬 계산. 구체적인 수치는 임시 규칙이다. */
+    /* Combat: 기본 공격력, 방어력과 스킬의 공통 처리 규칙이다. */
     public int getAttack() { return getStr(); }
     public int getDefense() { return getDex() / 2; }
+    // 전투 명중 판정에 사용하는 주 능력치. 마법사와 사냥꾼은 재정의한다.
     public int getPrimaryStat() { return getStr(); }
 
     // 일반 공격: 대상 방어력만큼 피해를 줄인다. MP 소모 없음.

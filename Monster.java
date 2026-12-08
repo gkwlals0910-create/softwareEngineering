@@ -39,7 +39,8 @@ public class Monster extends GameCharacter
         setMp(0);
     }
 
-    // README의 네 종류 전투 이벤트. 능력치 및 식재료명은 임시 설정이다.
+    // 초기 기획의 몬스터 4종 생성용 메서드.
+    // 최종 스토리의 화염 멧돼지와 독버섯 괴물은 각 탐험 노드에서 직접 생성한다.
     public static Monster create(Type type)
     {
         if (type == null) { throw new IllegalArgumentException("type is required"); }

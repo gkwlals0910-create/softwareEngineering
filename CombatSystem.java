@@ -5,6 +5,7 @@ import java.util.Random;
 public class CombatSystem
 {
     public enum Action { ATTACK, SKILL }
+    // 진행 중, 승리, 패배의 세 가지 전투 상태를 구분한다.
     public enum Outcome { ONGOING, VICTORY, DEFEAT }
 
     private final GameCharacter player;
@@ -66,6 +67,7 @@ public class CombatSystem
     }
 
     // 플레이어 행동 한 번 + 생존한 몬스터의 반격 한 번이 한 턴이다.
+    // 검증에 실패한 행동은 반환값으로 거절 사유를 전달하며 턴을 소비하지 않는다.
     public TurnResult playTurn(Action action)
     {
         updateOutcome();
@@ -104,7 +106,9 @@ public class CombatSystem
                                        Action action)
     {
         int dice = roll(20);
+        // 공격자의 주 능력치(전사 STR, 마법사 INT, 사냥꾼 DEX)를 명중 보정에 사용한다.
         int modifier = DiceSystem.getModifier(attacker.getPrimaryStat());
+        // 대상의 DEX 보정치가 높을수록 명중에 필요한 목표치가 높아진다.
         int difficulty = 6 + DiceSystem.getModifier(target.getDex());
         int total = DiceSystem.getCheckTotal(dice, modifier);
         boolean hit = DiceSystem.isSuccess(total, difficulty);
